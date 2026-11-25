@@ -70,6 +70,7 @@ data:extend({
                 { variation = 11, main_offset = util.by_pixel(28, 16), shadow_offset = util.by_pixel(35, 31), show_shadow = true }
             }
         ),
+        use_mirroring = true,
         collision_box = { { -1.7, -1.7 }, { 1.7, 1.7 } },
         selection_box = { { -2, -2 }, { 2, 2 } },
         damaged_trigger_effect = data.raw["furnace"]["recycler"].damaged_trigger_effect,
@@ -258,6 +259,7 @@ data:extend({
                 { variation = 11, main_offset = util.by_pixel(28, 16), shadow_offset = util.by_pixel(35, 31), show_shadow = true }
             }
         ),
+        use_mirroring = true,
         collision_box = { { -1.3, -1.3 }, { 1.3, 1.3 } },
         selection_box = { { -1.5, -1.5 }, { 1.5, 1.5 } },
         damaged_trigger_effect = data.raw["furnace"]["recycler"].damaged_trigger_effect,
