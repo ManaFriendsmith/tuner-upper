@@ -59,7 +59,11 @@ local function get_canonical_recipe(item)
 end
 
 for k, v in pairs(tune_up_data.recipes) do
-    local item_p = misc.GetPrototype(k)
+    local item = k
+    if v.item_name ~= item then
+        item = v.item_name
+    end
+    local item_p = misc.GetPrototype(item)
     if item_p then
         local original_recipe = get_canonical_recipe(item_p)
         local original_ingredients = {}
@@ -117,6 +121,15 @@ for k, v in pairs(tune_up_data.recipes) do
                 auto_recycle = false
             }
 
+            if item ~= k then
+                new_recipe.name = k
+                new_recipe.localised_name = {"?", {"recipe-name." .. k}, { "recipe-name.tuning-up", { "?", { "item-name." .. k }, { "entity-name." .. k } } } }
+            end
+
+            if v.localised_name then
+                new_recipe.localised_name = v.localised_name
+            end
+
             if mods["space-age"] then
                 new_recipe.surface_conditions = v.surface_conditions
             end
@@ -138,8 +151,8 @@ for k, v in pairs(tune_up_data.recipes) do
                     { icon = "__tuner-upper__/graphics/icons/enhancement-overlay.png", icon_size = 64 })
             end
 
-            rm.AddIngredient(new_recipe, k, v.count)
-            rm.AddProduct(new_recipe, k, v.count)
+            rm.AddIngredient(new_recipe, item, v.count)
+            rm.AddProduct(new_recipe, item, v.count)
             for k2, v2 in pairs(good_ingredients) do
                 if v2[3] == "byproduct" or v2[3] == "force-byproduct" then
                     if settings.startup["tuner-upper-byproducts"].value == "Per-Recipe" or v2[3] == "force-byproduct" then
